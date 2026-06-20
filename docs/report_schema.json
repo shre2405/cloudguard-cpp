@@ -1,0 +1,133 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.com/cloudguard-cpp/report_schema.json",
+  "title": "CloudGuard-Cpp v2 Report",
+  "type": "object",
+  "required": ["tool", "schema_version", "summary", "inventory", "rules", "findings", "rejected_configs", "invalid_resources"],
+  "properties": {
+    "tool": {"type": "string", "const": "CloudGuard-Cpp"},
+    "schema_version": {"type": "string", "const": "2.0"},
+    "summary": {
+      "type": "object",
+      "required": ["finding_count", "critical", "high", "medium", "low", "max_score", "rejected_config_count", "dropped_resource_count"],
+      "properties": {
+        "finding_count": {"type": "integer", "minimum": 0},
+        "critical": {"type": "integer", "minimum": 0},
+        "high": {"type": "integer", "minimum": 0},
+        "medium": {"type": "integer", "minimum": 0},
+        "low": {"type": "integer", "minimum": 0},
+        "max_score": {"type": "integer", "minimum": 0, "maximum": 100},
+        "rejected_config_count": {"type": "integer", "minimum": 0},
+        "dropped_resource_count": {"type": "integer", "minimum": 0}
+      }
+    },
+    "inventory": {
+      "type": "object",
+      "properties": {
+        "security_groups": {"type": "integer", "minimum": 0},
+        "route_tables": {"type": "integer", "minimum": 0},
+        "subnets": {"type": "integer", "minimum": 0},
+        "network_interfaces": {"type": "integer", "minimum": 0},
+        "instances": {"type": "integer", "minimum": 0},
+        "load_balancers": {"type": "integer", "minimum": 0}
+      }
+    },
+    "rules": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "category", "title", "enabled", "base_score", "severity"],
+        "properties": {
+          "id": {"type": "string"},
+          "category": {"type": "string"},
+          "title": {"type": "string"},
+          "enabled": {"type": "boolean"},
+          "base_score": {"type": "integer"},
+          "severity": {"type": "string"}
+        }
+      }
+    },
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "rule_id",
+          "title",
+          "severity",
+          "score",
+          "resource_type",
+          "resource_id",
+          "exposure_status",
+          "confidence",
+          "fingerprint",
+          "structured_evidence",
+          "score_factors",
+          "penalties",
+          "suppression_applied",
+          "remediation"
+        ],
+        "properties": {
+          "id": {"type": "string"},
+          "rule_id": {"type": "string"},
+          "title": {"type": "string"},
+          "severity": {"type": "string", "enum": ["critical", "high", "medium", "low"]},
+          "score": {"type": "integer", "minimum": 0, "maximum": 100},
+          "provider": {"type": "string"},
+          "account_id": {"type": "string"},
+          "subscription_id": {"type": "string"},
+          "region": {"type": "string"},
+          "resource_type": {"type": "string"},
+          "resource_id": {"type": "string"},
+          "affected_asset_name": {"type": "string"},
+          "affected_asset_id": {"type": "string"},
+          "related_resources": {"type": "array", "items": {"type": "string"}},
+          "exposure_status": {
+            "type": "string",
+            "enum": ["exposed_rule_only", "attached_but_private", "internet_reachable", "internet_reachable_sensitive_asset"]
+          },
+          "confidence": {"type": "number", "minimum": 0, "maximum": 1},
+          "fingerprint": {"type": "string"},
+          "compliance_mapping": {"type": "array", "items": {"type": "string"}},
+          "first_seen": {"type": "string"},
+          "description": {"type": "string"},
+          "evidence": {"type": "object", "additionalProperties": {"type": "string"}},
+          "structured_evidence": {"type": "object", "additionalProperties": {"type": "string"}},
+          "score_factors": {"type": "array", "items": {"type": "string"}},
+          "penalties": {"type": "array", "items": {"type": "string"}},
+          "suppression_applied": {"type": "boolean"},
+          "remediation": {"type": "string"},
+          "remediations": {"type": "array", "items": {"type": "string"}}
+        }
+      }
+    },
+    "rejected_configs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["file", "reason", "quarantine_path"],
+        "properties": {
+          "file": {"type": "string"},
+          "reason": {"type": "string"},
+          "quarantine_path": {"type": "string"}
+        }
+      }
+    },
+    "invalid_resources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["file", "resource_type", "resource_id", "field", "reason", "raw_resource"],
+        "properties": {
+          "file": {"type": "string"},
+          "resource_type": {"type": "string"},
+          "resource_id": {"type": "string"},
+          "field": {"type": "string"},
+          "reason": {"type": "string"},
+          "raw_resource": {"type": "string"}
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,28 @@
+[
+  {
+    "provider": "aws",
+    "account_id": "111122223333",
+    "region": "us-east-1",
+    "vpc_id": "vpc-prod-001",
+    "id": "sg-admin-open",
+    "name": "admin-open",
+    "inbound_rules": [
+      {"id": "ssh-public", "protocol": "tcp", "from_port": 22, "to_port": 22, "cidrs": ["0.0.0.0/0"]},
+      {"id": "rdp-public", "protocol": "tcp", "from_port": 3389, "to_port": 3389, "cidrs": ["0.0.0.0/0"]}
+    ],
+    "tags": {"owner": "platform"}
+  },
+  {
+    "provider": "aws",
+    "account_id": "111122223333",
+    "region": "us-east-1",
+    "vpc_id": "vpc-prod-001",
+    "id": "sg-db-open",
+    "name": "database-open",
+    "inbound_rules": [
+      {"id": "postgres-public", "protocol": "tcp", "from_port": 5432, "to_port": 5432, "cidrs": ["0.0.0.0/0"]},
+      {"id": "all-public", "protocol": "-1", "from_port": 0, "to_port": 65535, "cidrs": ["0.0.0.0/0"]}
+    ],
+    "tags": {"owner": "data"}
+  }
+]

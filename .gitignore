@@ -1,0 +1,9 @@
+build/
+build-release/
+cmake-build-*/
+out/
+quarantine/
+cloudguard-report.json
+*.user
+*.suo
+*.vcxproj.user

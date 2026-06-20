@@ -1,0 +1,32 @@
+{
+  "admin_ports": [22, 3389],
+  "database_ports": [1433, 1521, 3306, 5432, 6379, 9200, 27017],
+  "sensitive_ports": [22, 3389, 1433, 1521, 3306, 5432, 6379, 9200, 27017],
+  "risky_cidr_thresholds": {
+    "max_public_prefix_length": 8
+  },
+  "allowed_admin_cidrs": ["203.0.113.0/24"],
+  "sensitivity_tag_keys_values": {
+    "sensitive": ["true", "yes"],
+    "data_classification": ["restricted", "confidential"],
+    "tier": ["database", "db", "management"],
+    "asset_sensitivity": ["restricted", "confidential", "high", "critical"]
+  },
+  "severity_thresholds": {
+    "critical": 90,
+    "high": 75,
+    "medium": 50,
+    "low": 0
+  },
+  "suppressions": [
+    {
+      "fingerprint": "example-only",
+      "expires": "2026-12-31",
+      "reason": "Documents the suppression format; does not match sample findings."
+    }
+  ],
+  "rules": [
+    {"id": "CG-NET-007", "enabled": true, "base_score": 70, "severity": "high"},
+    {"id": "CG-NET-004", "enabled": true, "base_score": 90}
+  ]
+}

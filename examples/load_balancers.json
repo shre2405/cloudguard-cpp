@@ -1,0 +1,21 @@
+[
+  {
+    "provider": "aws",
+    "account_id": "111122223333",
+    "region": "us-east-1",
+    "vpc_id": "vpc-prod-001",
+    "id": "lb-payments-edge",
+    "name": "payments-edge",
+    "scheme": "internet-facing",
+    "public_ip": "198.51.100.10",
+    "subnet_ids": ["subnet-public-a"],
+    "security_group_ids": ["sg-db-open"],
+    "lb_listener_port": 443,
+    "target_group_id": "tg-payments",
+    "target_instance_ids": ["i-data-001"],
+    "environment": "prod",
+    "asset_criticality": "critical",
+    "asset_sensitivity": "restricted",
+    "tags": {"sensitive": "true", "owner": "payments"}
+  }
+]

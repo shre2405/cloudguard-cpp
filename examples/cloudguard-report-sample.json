@@ -1,0 +1,1393 @@
+{
+  "findings": [
+    {
+      "account_id": "111122223333",
+      "affected_asset_id": "i-bastion-001",
+      "affected_asset_name": "legacy-bastion",
+      "compliance_mapping": [
+        "CIS-Cloud-Networking",
+        "NIST-800-53-AC-4",
+        "NIST-800-53-SC-7"
+      ],
+      "confidence": 0.95,
+      "description": "Security group sg-admin-open permits SSH on TCP/22 from 0.0.0.0/0; exposure status is internet_reachable.",
+      "evidence": {
+        "cidr_prefix_length": "0",
+        "exposure_status": "internet_reachable",
+        "matched_cidr": "0.0.0.0/0",
+        "port": "22",
+        "protocol": "tcp",
+        "rule_id": "ssh-public",
+        "security_group_id": "sg-admin-open",
+        "security_group_name": "admin-open"
+      },
+      "exposure_status": "internet_reachable",
+      "fingerprint": "CG-NET-001|instance|i-bastion-001|0.0.0.0/0|22",
+      "first_seen": "local-scan",
+      "id": "CG-NET-001-i-bastion-001-ssh-public-22",
+      "penalties": [],
+      "provider": "aws",
+      "region": "us-east-1",
+      "related_resources": [
+        "sg-admin-open",
+        "ssh-public",
+        "subnet-public-a",
+        "rt-public"
+      ],
+      "remediation": "Restrict public ingress, remove direct public addressing where possible, and route administrative access through controlled private access paths.",
+      "remediations": [
+        "Restrict source CIDRs to approved administrative or application edge networks.",
+        "Remove direct public IP assignment from private-tier assets.",
+        "Use private connectivity, bastions, session management, or internal load balancers for sensitive services."
+      ],
+      "resource_id": "i-bastion-001",
+      "resource_type": "instance",
+      "rule_id": "CG-NET-001",
+      "score": 100,
+      "score_factors": [
+        "base_score:80",
+        "internet_reachable:+8",
+        "high_confidence:+6",
+        "asset_criticality:+7",
+        "production_environment:+6",
+        "admin_service_exploitability:+5",
+        "cidr_anywhere:+8",
+        "public_route:+4",
+        "public_ip:+4"
+      ],
+      "severity": "critical",
+      "structured_evidence": {
+        "asset_criticality": "high",
+        "asset_id": "i-bastion-001",
+        "asset_sensitivity": "internal",
+        "asset_type": "instance",
+        "eni_id": "",
+        "environment": "prod",
+        "has_public_ip": "true",
+        "has_public_route": "true",
+        "internet_facing_lb": "false",
+        "load_balancer_id": "",
+        "route_table_id": "rt-public",
+        "subnet_id": "subnet-public-a",
+        "target_group_id": ""
+      },
+      "subscription_id": "",
+      "suppression_applied": false,
+      "title": "Public SSH exposure"
+    },
+    {
+      "account_id": "111122223333",
+      "affected_asset_id": "i-data-001",
+      "affected_asset_name": "payments-db-01",
+      "compliance_mapping": [
+        "CIS-Cloud-Networking",
+        "NIST-800-53-AC-4",
+        "NIST-800-53-SC-7"
+      ],
+      "confidence": 0.95,
+      "description": "Security group sg-db-open permits SSH on TCP/22 from 0.0.0.0/0; exposure status is internet_reachable_sensitive_asset.",
+      "evidence": {
+        "cidr_prefix_length": "0",
+        "exposure_status": "internet_reachable_sensitive_asset",
+        "matched_cidr": "0.0.0.0/0",
+        "port": "22",
+        "protocol": "-1",
+        "rule_id": "all-public",
+        "security_group_id": "sg-db-open",
+        "security_group_name": "database-open"
+      },
+      "exposure_status": "internet_reachable_sensitive_asset",
+      "fingerprint": "CG-NET-001|instance|i-data-001|0.0.0.0/0|22",
+      "first_seen": "local-scan",
+      "id": "CG-NET-001-i-data-001-all-public-22",
+      "penalties": [],
+      "provider": "aws",
+      "region": "us-east-1",
+      "related_resources": [
+        "sg-db-open",
+        "all-public",
+        "subnet-public-a",
+        "rt-public",
+        "lb-payments-edge"
+      ],
+      "remediation": "Restrict public ingress, remove direct public addressing where possible, and route administrative access through controlled private access paths.",
+      "remediations": [
+        "Restrict source CIDRs to approved administrative or application edge networks.",
+        "Remove direct public IP assignment from private-tier assets.",
+        "Use private connectivity, bastions, session management, or internal load balancers for sensitive services."
+      ],
+      "resource_id": "i-data-001",
+      "resource_type": "instance",
+      "rule_id": "CG-NET-001",
+      "score": 100,
+      "score_factors": [
+        "base_score:80",
+        "internet_reachable_sensitive_asset:+14",
+        "high_confidence:+6",
+        "sensitive_asset:+10",
+        "asset_criticality:+10",
+        "production_environment:+6",
+        "admin_service_exploitability:+5",
+        "cidr_anywhere:+8",
+        "public_route:+4",
+        "public_ip:+4",
+        "internet_facing_load_balancer:+3"
+      ],
+      "severity": "critical",
+      "structured_evidence": {
+        "asset_criticality": "critical",
+        "asset_id": "i-data-001",
+        "asset_sensitivity": "restricted",
+        "asset_type": "instance",
+        "eni_id": "",
+        "environment": "prod",
+        "has_public_ip": "true",
+        "has_public_route": "true",
+        "internet_facing_lb": "true",
+        "load_balancer_id": "lb-payments-edge",
+        "route_table_id": "rt-public",
+        "subnet_id": "subnet-public-a",
+        "target_group_id": "tg-payments"
+      },
+      "subscription_id": "",
+      "suppression_applied": false,
+      "title": "Public SSH exposure"
+    },
+    {
+      "account_id": "111122223333",
+      "affected_asset_id": "i-bastion-001",
+      "affected_asset_name": "legacy-bastion",
+      "compliance_mapping": [
+        "CIS-Cloud-Networking",
+        "NIST-800-53-AC-4",
+        "NIST-800-53-SC-7"
+      ],
+      "confidence": 0.95,
+      "description": "Security group sg-admin-open permits RDP on TCP/3389 from 0.0.0.0/0; exposure status is internet_reachable.",
+      "evidence": {
+        "cidr_prefix_length": "0",
+        "exposure_status": "internet_reachable",
+        "matched_cidr": "0.0.0.0/0",
+        "port": "3389",
+        "protocol": "tcp",
+        "rule_id": "rdp-public",
+        "security_group_id": "sg-admin-open",
+        "security_group_name": "admin-open"
+      },
+      "exposure_status": "internet_reachable",
+      "fingerprint": "CG-NET-002|instance|i-bastion-001|0.0.0.0/0|3389",
+      "first_seen": "local-scan",
+      "id": "CG-NET-002-i-bastion-001-rdp-public-3389",
+      "penalties": [],
+      "provider": "aws",
+      "region": "us-east-1",
+      "related_resources": [
+        "sg-admin-open",
+        "rdp-public",
+        "subnet-public-a",
+        "rt-public"
+      ],
+      "remediation": "Restrict public ingress, remove direct public addressing where possible, and route administrative access through controlled private access paths.",
+      "remediations": [
+        "Restrict source CIDRs to approved administrative or application edge networks.",
+        "Remove direct public IP assignment from private-tier assets.",
+        "Use private connectivity, bastions, session management, or internal load balancers for sensitive services."
+      ],
+      "resource_id": "i-bastion-001",
+      "resource_type": "instance",
+      "rule_id": "CG-NET-002",
+      "score": 100,
+      "score_factors": [
+        "base_score:80",
+        "internet_reachable:+8",
+        "high_confidence:+6",
+        "asset_criticality:+7",
+        "production_environment:+6",
+        "admin_service_exploitability:+5",
+        "cidr_anywhere:+8",
+        "public_route:+4",
+        "public_ip:+4"
+      ],
+      "severity": "critical",
+      "structured_evidence": {
+        "asset_criticality": "high",
+        "asset_id": "i-bastion-001",
+        "asset_sensitivity": "internal",
+        "asset_type": "instance",
+        "eni_id": "",
+        "environment": "prod",
+        "has_public_ip": "true",
+        "has_public_route": "true",
+        "internet_facing_lb": "false",
+        "load_balancer_id": "",
+        "route_table_id": "rt-public",
+        "subnet_id": "subnet-public-a",
+        "target_group_id": ""
+      },
+      "subscription_id": "",
+      "suppression_applied": false,
+      "title": "Public RDP exposure"
+    },
+    {
+      "account_id": "111122223333",
+      "affected_asset_id": "i-data-001",
+      "affected_asset_name": "payments-db-01",
+      "compliance_mapping": [
+        "CIS-Cloud-Networking",
+        "NIST-800-53-AC-4",
+        "NIST-800-53-SC-7"
+      ],
+      "confidence": 0.95,
+      "description": "Security group sg-db-open permits RDP on TCP/3389 from 0.0.0.0/0; exposure status is internet_reachable_sensitive_asset.",
+      "evidence": {
+        "cidr_prefix_length": "0",
+        "exposure_status": "internet_reachable_sensitive_asset",
+        "matched_cidr": "0.0.0.0/0",
+        "port": "3389",
+        "protocol": "-1",
+        "rule_id": "all-public",
+        "security_group_id": "sg-db-open",
+        "security_group_name": "database-open"
+      },
+      "exposure_status": "internet_reachable_sensitive_asset",
+      "fingerprint": "CG-NET-002|instance|i-data-001|0.0.0.0/0|3389",
+      "first_seen": "local-scan",
+      "id": "CG-NET-002-i-data-001-all-public-3389",
+      "penalties": [],
+      "provider": "aws",
+      "region": "us-east-1",
+      "related_resources": [
+        "sg-db-open",
+        "all-public",
+        "subnet-public-a",
+        "rt-public",
+        "lb-payments-edge"
+      ],
+      "remediation": "Restrict public ingress, remove direct public addressing where possible, and route administrative access through controlled private access paths.",
+      "remediations": [
+        "Restrict source CIDRs to approved administrative or application edge networks.",
+        "Remove direct public IP assignment from private-tier assets.",
+        "Use private connectivity, bastions, session management, or internal load balancers for sensitive services."
+      ],
+      "resource_id": "i-data-001",
+      "resource_type": "instance",
+      "rule_id": "CG-NET-002",
+      "score": 100,
+      "score_factors": [
+        "base_score:80",
+        "internet_reachable_sensitive_asset:+14",
+        "high_confidence:+6",
+        "sensitive_asset:+10",
+        "asset_criticality:+10",
+        "production_environment:+6",
+        "admin_service_exploitability:+5",
+        "cidr_anywhere:+8",
+        "public_route:+4",
+        "public_ip:+4",
+        "internet_facing_load_balancer:+3"
+      ],
+      "severity": "critical",
+      "structured_evidence": {
+        "asset_criticality": "critical",
+        "asset_id": "i-data-001",
+        "asset_sensitivity": "restricted",
+        "asset_type": "instance",
+        "eni_id": "",
+        "environment": "prod",
+        "has_public_ip": "true",
+        "has_public_route": "true",
+        "internet_facing_lb": "true",
+        "load_balancer_id": "lb-payments-edge",
+        "route_table_id": "rt-public",
+        "subnet_id": "subnet-public-a",
+        "target_group_id": "tg-payments"
+      },
+      "subscription_id": "",
+      "suppression_applied": false,
+      "title": "Public RDP exposure"
+    },
+    {
+      "account_id": "111122223333",
+      "affected_asset_id": "i-data-001",
+      "affected_asset_name": "payments-db-01",
+      "compliance_mapping": [
+        "CIS-Cloud-Networking",
+        "NIST-800-53-AC-4",
+        "NIST-800-53-SC-7"
+      ],
+      "confidence": 0.95,
+      "description": "Security group sg-db-open permits database service on TCP/5432 from 0.0.0.0/0; exposure status is internet_reachable_sensitive_asset.",
+      "evidence": {
+        "cidr_prefix_length": "0",
+        "exposure_status": "internet_reachable_sensitive_asset",
+        "matched_cidr": "0.0.0.0/0",
+        "port": "5432",
+        "protocol": "tcp",
+        "rule_id": "postgres-public",
+        "security_group_id": "sg-db-open",
+        "security_group_name": "database-open"
+      },
+      "exposure_status": "internet_reachable_sensitive_asset",
+      "fingerprint": "CG-NET-003|instance|i-data-001|0.0.0.0/0|5432",
+      "first_seen": "local-scan",
+      "id": "CG-NET-003-i-data-001-postgres-public-5432",
+      "penalties": [],
+      "provider": "aws",
+      "region": "us-east-1",
+      "related_resources": [
+        "sg-db-open",
+        "postgres-public",
+        "subnet-public-a",
+        "rt-public",
+        "lb-payments-edge"
+      ],
+      "remediation": "Restrict public ingress, remove direct public addressing where possible, and route administrative access through controlled private access paths.",
+      "remediations": [
+        "Restrict source CIDRs to approved administrative or application edge networks.",
+        "Remove direct public IP assignment from private-tier assets.",
+        "Use private connectivity, bastions, session management, or internal load balancers for sensitive services."
+      ],
+      "resource_id": "i-data-001",
+      "resource_type": "instance",
+      "rule_id": "CG-NET-003",
+      "score": 100,
+      "score_factors": [
+        "base_score:84",
+        "internet_reachable_sensitive_asset:+14",
+        "high_confidence:+6",
+        "sensitive_asset:+10",
+        "asset_criticality:+10",
+        "production_environment:+6",
+        "database_service_exploitability:+8",
+        "cidr_anywhere:+8",
+        "public_route:+4",
+        "public_ip:+4",
+        "internet_facing_load_balancer:+3"
+      ],
+      "severity": "critical",
+      "structured_evidence": {
+        "asset_criticality": "critical",
+        "asset_id": "i-data-001",
+        "asset_sensitivity": "restricted",
+        "asset_type": "instance",
+        "eni_id": "",
+        "environment": "prod",
+        "has_public_ip": "true",
+        "has_public_route": "true",
+        "internet_facing_lb": "true",
+        "load_balancer_id": "lb-payments-edge",
+        "route_table_id": "rt-public",
+        "subnet_id": "subnet-public-a",
+        "target_group_id": "tg-payments"
+      },
+      "subscription_id": "",
+      "suppression_applied": false,
+      "title": "Public database exposure"
+    },
+    {
+      "account_id": "111122223333",
+      "affected_asset_id": "i-data-001",
+      "affected_asset_name": "payments-db-01",
+      "compliance_mapping": [
+        "CIS-Cloud-Networking",
+        "NIST-800-53-AC-4",
+        "NIST-800-53-SC-7"
+      ],
+      "confidence": 0.95,
+      "description": "Security group sg-db-open permits database service on TCP/1433 from 0.0.0.0/0; exposure status is internet_reachable_sensitive_asset.",
+      "evidence": {
+        "cidr_prefix_length": "0",
+        "exposure_status": "internet_reachable_sensitive_asset",
+        "matched_cidr": "0.0.0.0/0",
+        "port": "1433",
+        "protocol": "-1",
+        "rule_id": "all-public",
+        "security_group_id": "sg-db-open",
+        "security_group_name": "database-open"
+      },
+      "exposure_status": "internet_reachable_sensitive_asset",
+      "fingerprint": "CG-NET-003|instance|i-data-001|0.0.0.0/0|1433",
+      "first_seen": "local-scan",
+      "id": "CG-NET-003-i-data-001-all-public-1433",
+      "penalties": [],
+      "provider": "aws",
+      "region": "us-east-1",
+      "related_resources": [
+        "sg-db-open",
+        "all-public",
+        "subnet-public-a",
+        "rt-public",
+        "lb-payments-edge"
+      ],
+      "remediation": "Restrict public ingress, remove direct public addressing where possible, and route administrative access through controlled private access paths.",
+      "remediations": [
+        "Restrict source CIDRs to approved administrative or application edge networks.",
+        "Remove direct public IP assignment from private-tier assets.",
+        "Use private connectivity, bastions, session management, or internal load balancers for sensitive services."
+      ],
+      "resource_id": "i-data-001",
+      "resource_type": "instance",
+      "rule_id": "CG-NET-003",
+      "score": 100,
+      "score_factors": [
+        "base_score:84",
+        "internet_reachable_sensitive_asset:+14",
+        "high_confidence:+6",
+        "sensitive_asset:+10",
+        "asset_criticality:+10",
+        "production_environment:+6",
+        "database_service_exploitability:+8",
+        "cidr_anywhere:+8",
+        "public_route:+4",
+        "public_ip:+4",
+        "internet_facing_load_balancer:+3"
+      ],
+      "severity": "critical",
+      "structured_evidence": {
+        "asset_criticality": "critical",
+        "asset_id": "i-data-001",
+        "asset_sensitivity": "restricted",
+        "asset_type": "instance",
+        "eni_id": "",
+        "environment": "prod",
+        "has_public_ip": "true",
+        "has_public_route": "true",
+        "internet_facing_lb": "true",
+        "load_balancer_id": "lb-payments-edge",
+        "route_table_id": "rt-public",
+        "subnet_id": "subnet-public-a",
+        "target_group_id": "tg-payments"
+      },
+      "subscription_id": "",
+      "suppression_applied": false,
+      "title": "Public database exposure"
+    },
+    {
+      "account_id": "111122223333",
+      "affected_asset_id": "i-data-001",
+      "affected_asset_name": "payments-db-01",
+      "compliance_mapping": [
+        "CIS-Cloud-Networking",
+        "NIST-800-53-AC-4",
+        "NIST-800-53-SC-7"
+      ],
+      "confidence": 0.95,
+      "description": "Security group sg-db-open permits database service on TCP/1521 from 0.0.0.0/0; exposure status is internet_reachable_sensitive_asset.",
+      "evidence": {
+        "cidr_prefix_length": "0",
+        "exposure_status": "internet_reachable_sensitive_asset",
+        "matched_cidr": "0.0.0.0/0",
+        "port": "1521",
+        "protocol": "-1",
+        "rule_id": "all-public",
+        "security_group_id": "sg-db-open",
+        "security_group_name": "database-open"
+      },
+      "exposure_status": "internet_reachable_sensitive_asset",
+      "fingerprint": "CG-NET-003|instance|i-data-001|0.0.0.0/0|1521",
+      "first_seen": "local-scan",
+      "id": "CG-NET-003-i-data-001-all-public-1521",
+      "penalties": [],
+      "provider": "aws",
+      "region": "us-east-1",
+      "related_resources": [
+        "sg-db-open",
+        "all-public",
+        "subnet-public-a",
+        "rt-public",
+        "lb-payments-edge"
+      ],
+      "remediation": "Restrict public ingress, remove direct public addressing where possible, and route administrative access through controlled private access paths.",
+      "remediations": [
+        "Restrict source CIDRs to approved administrative or application edge networks.",
+        "Remove direct public IP assignment from private-tier assets.",
+        "Use private connectivity, bastions, session management, or internal load balancers for sensitive services."
+      ],
+      "resource_id": "i-data-001",
+      "resource_type": "instance",
+      "rule_id": "CG-NET-003",
+      "score": 100,
+      "score_factors": [
+        "base_score:84",
+        "internet_reachable_sensitive_asset:+14",
+        "high_confidence:+6",
+        "sensitive_asset:+10",
+        "asset_criticality:+10",
+        "production_environment:+6",
+        "database_service_exploitability:+8",
+        "cidr_anywhere:+8",
+        "public_route:+4",
+        "public_ip:+4",
+        "internet_facing_load_balancer:+3"
+      ],
+      "severity": "critical",
+      "structured_evidence": {
+        "asset_criticality": "critical",
+        "asset_id": "i-data-001",
+        "asset_sensitivity": "restricted",
+        "asset_type": "instance",
+        "eni_id": "",
+        "environment": "prod",
+        "has_public_ip": "true",
+        "has_public_route": "true",
+        "internet_facing_lb": "true",
+        "load_balancer_id": "lb-payments-edge",
+        "route_table_id": "rt-public",
+        "subnet_id": "subnet-public-a",
+        "target_group_id": "tg-payments"
+      },
+      "subscription_id": "",
+      "suppression_applied": false,
+      "title": "Public database exposure"
+    },
+    {
+      "account_id": "111122223333",
+      "affected_asset_id": "i-data-001",
+      "affected_asset_name": "payments-db-01",
+      "compliance_mapping": [
+        "CIS-Cloud-Networking",
+        "NIST-800-53-AC-4",
+        "NIST-800-53-SC-7"
+      ],
+      "confidence": 0.95,
+      "description": "Security group sg-db-open permits database service on TCP/3306 from 0.0.0.0/0; exposure status is internet_reachable_sensitive_asset.",
+      "evidence": {
+        "cidr_prefix_length": "0",
+        "exposure_status": "internet_reachable_sensitive_asset",
+        "matched_cidr": "0.0.0.0/0",
+        "port": "3306",
+        "protocol": "-1",
+        "rule_id": "all-public",
+        "security_group_id": "sg-db-open",
+        "security_group_name": "database-open"
+      },
+      "exposure_status": "internet_reachable_sensitive_asset",
+      "fingerprint": "CG-NET-003|instance|i-data-001|0.0.0.0/0|3306",
+      "first_seen": "local-scan",
+      "id": "CG-NET-003-i-data-001-all-public-3306",
+      "penalties": [],
+      "provider": "aws",
+      "region": "us-east-1",
+      "related_resources": [
+        "sg-db-open",
+        "all-public",
+        "subnet-public-a",
+        "rt-public",
+        "lb-payments-edge"
+      ],
+      "remediation": "Restrict public ingress, remove direct public addressing where possible, and route administrative access through controlled private access paths.",
+      "remediations": [
+        "Restrict source CIDRs to approved administrative or application edge networks.",
+        "Remove direct public IP assignment from private-tier assets.",
+        "Use private connectivity, bastions, session management, or internal load balancers for sensitive services."
+      ],
+      "resource_id": "i-data-001",
+      "resource_type": "instance",
+      "rule_id": "CG-NET-003",
+      "score": 100,
+      "score_factors": [
+        "base_score:84",
+        "internet_reachable_sensitive_asset:+14",
+        "high_confidence:+6",
+        "sensitive_asset:+10",
+        "asset_criticality:+10",
+        "production_environment:+6",
+        "database_service_exploitability:+8",
+        "cidr_anywhere:+8",
+        "public_route:+4",
+        "public_ip:+4",
+        "internet_facing_load_balancer:+3"
+      ],
+      "severity": "critical",
+      "structured_evidence": {
+        "asset_criticality": "critical",
+        "asset_id": "i-data-001",
+        "asset_sensitivity": "restricted",
+        "asset_type": "instance",
+        "eni_id": "",
+        "environment": "prod",
+        "has_public_ip": "true",
+        "has_public_route": "true",
+        "internet_facing_lb": "true",
+        "load_balancer_id": "lb-payments-edge",
+        "route_table_id": "rt-public",
+        "subnet_id": "subnet-public-a",
+        "target_group_id": "tg-payments"
+      },
+      "subscription_id": "",
+      "suppression_applied": false,
+      "title": "Public database exposure"
+    },
+    {
+      "account_id": "111122223333",
+      "affected_asset_id": "i-data-001",
+      "affected_asset_name": "payments-db-01",
+      "compliance_mapping": [
+        "CIS-Cloud-Networking",
+        "NIST-800-53-AC-4",
+        "NIST-800-53-SC-7"
+      ],
+      "confidence": 0.95,
+      "description": "Security group sg-db-open permits database service on TCP/5432 from 0.0.0.0/0; exposure status is internet_reachable_sensitive_asset.",
+      "evidence": {
+        "cidr_prefix_length": "0",
+        "exposure_status": "internet_reachable_sensitive_asset",
+        "matched_cidr": "0.0.0.0/0",
+        "port": "5432",
+        "protocol": "-1",
+        "rule_id": "all-public",
+        "security_group_id": "sg-db-open",
+        "security_group_name": "database-open"
+      },
+      "exposure_status": "internet_reachable_sensitive_asset",
+      "fingerprint": "CG-NET-003|instance|i-data-001|0.0.0.0/0|5432",
+      "first_seen": "local-scan",
+      "id": "CG-NET-003-i-data-001-all-public-5432",
+      "penalties": [],
+      "provider": "aws",
+      "region": "us-east-1",
+      "related_resources": [
+        "sg-db-open",
+        "all-public",
+        "subnet-public-a",
+        "rt-public",
+        "lb-payments-edge"
+      ],
+      "remediation": "Restrict public ingress, remove direct public addressing where possible, and route administrative access through controlled private access paths.",
+      "remediations": [
+        "Restrict source CIDRs to approved administrative or application edge networks.",
+        "Remove direct public IP assignment from private-tier assets.",
+        "Use private connectivity, bastions, session management, or internal load balancers for sensitive services."
+      ],
+      "resource_id": "i-data-001",
+      "resource_type": "instance",
+      "rule_id": "CG-NET-003",
+      "score": 100,
+      "score_factors": [
+        "base_score:84",
+        "internet_reachable_sensitive_asset:+14",
+        "high_confidence:+6",
+        "sensitive_asset:+10",
+        "asset_criticality:+10",
+        "production_environment:+6",
+        "database_service_exploitability:+8",
+        "cidr_anywhere:+8",
+        "public_route:+4",
+        "public_ip:+4",
+        "internet_facing_load_balancer:+3"
+      ],
+      "severity": "critical",
+      "structured_evidence": {
+        "asset_criticality": "critical",
+        "asset_id": "i-data-001",
+        "asset_sensitivity": "restricted",
+        "asset_type": "instance",
+        "eni_id": "",
+        "environment": "prod",
+        "has_public_ip": "true",
+        "has_public_route": "true",
+        "internet_facing_lb": "true",
+        "load_balancer_id": "lb-payments-edge",
+        "route_table_id": "rt-public",
+        "subnet_id": "subnet-public-a",
+        "target_group_id": "tg-payments"
+      },
+      "subscription_id": "",
+      "suppression_applied": false,
+      "title": "Public database exposure"
+    },
+    {
+      "account_id": "111122223333",
+      "affected_asset_id": "i-data-001",
+      "affected_asset_name": "payments-db-01",
+      "compliance_mapping": [
+        "CIS-Cloud-Networking",
+        "NIST-800-53-AC-4",
+        "NIST-800-53-SC-7"
+      ],
+      "confidence": 0.95,
+      "description": "Security group sg-db-open permits database service on TCP/6379 from 0.0.0.0/0; exposure status is internet_reachable_sensitive_asset.",
+      "evidence": {
+        "cidr_prefix_length": "0",
+        "exposure_status": "internet_reachable_sensitive_asset",
+        "matched_cidr": "0.0.0.0/0",
+        "port": "6379",
+        "protocol": "-1",
+        "rule_id": "all-public",
+        "security_group_id": "sg-db-open",
+        "security_group_name": "database-open"
+      },
+      "exposure_status": "internet_reachable_sensitive_asset",
+      "fingerprint": "CG-NET-003|instance|i-data-001|0.0.0.0/0|6379",
+      "first_seen": "local-scan",
+      "id": "CG-NET-003-i-data-001-all-public-6379",
+      "penalties": [],
+      "provider": "aws",
+      "region": "us-east-1",
+      "related_resources": [
+        "sg-db-open",
+        "all-public",
+        "subnet-public-a",
+        "rt-public",
+        "lb-payments-edge"
+      ],
+      "remediation": "Restrict public ingress, remove direct public addressing where possible, and route administrative access through controlled private access paths.",
+      "remediations": [
+        "Restrict source CIDRs to approved administrative or application edge networks.",
+        "Remove direct public IP assignment from private-tier assets.",
+        "Use private connectivity, bastions, session management, or internal load balancers for sensitive services."
+      ],
+      "resource_id": "i-data-001",
+      "resource_type": "instance",
+      "rule_id": "CG-NET-003",
+      "score": 100,
+      "score_factors": [
+        "base_score:84",
+        "internet_reachable_sensitive_asset:+14",
+        "high_confidence:+6",
+        "sensitive_asset:+10",
+        "asset_criticality:+10",
+        "production_environment:+6",
+        "database_service_exploitability:+8",
+        "cidr_anywhere:+8",
+        "public_route:+4",
+        "public_ip:+4",
+        "internet_facing_load_balancer:+3"
+      ],
+      "severity": "critical",
+      "structured_evidence": {
+        "asset_criticality": "critical",
+        "asset_id": "i-data-001",
+        "asset_sensitivity": "restricted",
+        "asset_type": "instance",
+        "eni_id": "",
+        "environment": "prod",
+        "has_public_ip": "true",
+        "has_public_route": "true",
+        "internet_facing_lb": "true",
+        "load_balancer_id": "lb-payments-edge",
+        "route_table_id": "rt-public",
+        "subnet_id": "subnet-public-a",
+        "target_group_id": "tg-payments"
+      },
+      "subscription_id": "",
+      "suppression_applied": false,
+      "title": "Public database exposure"
+    },
+    {
+      "account_id": "111122223333",
+      "affected_asset_id": "i-data-001",
+      "affected_asset_name": "payments-db-01",
+      "compliance_mapping": [
+        "CIS-Cloud-Networking",
+        "NIST-800-53-AC-4",
+        "NIST-800-53-SC-7"
+      ],
+      "confidence": 0.95,
+      "description": "Security group sg-db-open permits database service on TCP/9200 from 0.0.0.0/0; exposure status is internet_reachable_sensitive_asset.",
+      "evidence": {
+        "cidr_prefix_length": "0",
+        "exposure_status": "internet_reachable_sensitive_asset",
+        "matched_cidr": "0.0.0.0/0",
+        "port": "9200",
+        "protocol": "-1",
+        "rule_id": "all-public",
+        "security_group_id": "sg-db-open",
+        "security_group_name": "database-open"
+      },
+      "exposure_status": "internet_reachable_sensitive_asset",
+      "fingerprint": "CG-NET-003|instance|i-data-001|0.0.0.0/0|9200",
+      "first_seen": "local-scan",
+      "id": "CG-NET-003-i-data-001-all-public-9200",
+      "penalties": [],
+      "provider": "aws",
+      "region": "us-east-1",
+      "related_resources": [
+        "sg-db-open",
+        "all-public",
+        "subnet-public-a",
+        "rt-public",
+        "lb-payments-edge"
+      ],
+      "remediation": "Restrict public ingress, remove direct public addressing where possible, and route administrative access through controlled private access paths.",
+      "remediations": [
+        "Restrict source CIDRs to approved administrative or application edge networks.",
+        "Remove direct public IP assignment from private-tier assets.",
+        "Use private connectivity, bastions, session management, or internal load balancers for sensitive services."
+      ],
+      "resource_id": "i-data-001",
+      "resource_type": "instance",
+      "rule_id": "CG-NET-003",
+      "score": 100,
+      "score_factors": [
+        "base_score:84",
+        "internet_reachable_sensitive_asset:+14",
+        "high_confidence:+6",
+        "sensitive_asset:+10",
+        "asset_criticality:+10",
+        "production_environment:+6",
+        "database_service_exploitability:+8",
+        "cidr_anywhere:+8",
+        "public_route:+4",
+        "public_ip:+4",
+        "internet_facing_load_balancer:+3"
+      ],
+      "severity": "critical",
+      "structured_evidence": {
+        "asset_criticality": "critical",
+        "asset_id": "i-data-001",
+        "asset_sensitivity": "restricted",
+        "asset_type": "instance",
+        "eni_id": "",
+        "environment": "prod",
+        "has_public_ip": "true",
+        "has_public_route": "true",
+        "internet_facing_lb": "true",
+        "load_balancer_id": "lb-payments-edge",
+        "route_table_id": "rt-public",
+        "subnet_id": "subnet-public-a",
+        "target_group_id": "tg-payments"
+      },
+      "subscription_id": "",
+      "suppression_applied": false,
+      "title": "Public database exposure"
+    },
+    {
+      "account_id": "111122223333",
+      "affected_asset_id": "i-data-001",
+      "affected_asset_name": "payments-db-01",
+      "compliance_mapping": [
+        "CIS-Cloud-Networking",
+        "NIST-800-53-AC-4",
+        "NIST-800-53-SC-7"
+      ],
+      "confidence": 0.95,
+      "description": "Security group sg-db-open permits database service on TCP/27017 from 0.0.0.0/0; exposure status is internet_reachable_sensitive_asset.",
+      "evidence": {
+        "cidr_prefix_length": "0",
+        "exposure_status": "internet_reachable_sensitive_asset",
+        "matched_cidr": "0.0.0.0/0",
+        "port": "27017",
+        "protocol": "-1",
+        "rule_id": "all-public",
+        "security_group_id": "sg-db-open",
+        "security_group_name": "database-open"
+      },
+      "exposure_status": "internet_reachable_sensitive_asset",
+      "fingerprint": "CG-NET-003|instance|i-data-001|0.0.0.0/0|27017",
+      "first_seen": "local-scan",
+      "id": "CG-NET-003-i-data-001-all-public-27017",
+      "penalties": [],
+      "provider": "aws",
+      "region": "us-east-1",
+      "related_resources": [
+        "sg-db-open",
+        "all-public",
+        "subnet-public-a",
+        "rt-public",
+        "lb-payments-edge"
+      ],
+      "remediation": "Restrict public ingress, remove direct public addressing where possible, and route administrative access through controlled private access paths.",
+      "remediations": [
+        "Restrict source CIDRs to approved administrative or application edge networks.",
+        "Remove direct public IP assignment from private-tier assets.",
+        "Use private connectivity, bastions, session management, or internal load balancers for sensitive services."
+      ],
+      "resource_id": "i-data-001",
+      "resource_type": "instance",
+      "rule_id": "CG-NET-003",
+      "score": 100,
+      "score_factors": [
+        "base_score:84",
+        "internet_reachable_sensitive_asset:+14",
+        "high_confidence:+6",
+        "sensitive_asset:+10",
+        "asset_criticality:+10",
+        "production_environment:+6",
+        "database_service_exploitability:+8",
+        "cidr_anywhere:+8",
+        "public_route:+4",
+        "public_ip:+4",
+        "internet_facing_load_balancer:+3"
+      ],
+      "severity": "critical",
+      "structured_evidence": {
+        "asset_criticality": "critical",
+        "asset_id": "i-data-001",
+        "asset_sensitivity": "restricted",
+        "asset_type": "instance",
+        "eni_id": "",
+        "environment": "prod",
+        "has_public_ip": "true",
+        "has_public_route": "true",
+        "internet_facing_lb": "true",
+        "load_balancer_id": "lb-payments-edge",
+        "route_table_id": "rt-public",
+        "subnet_id": "subnet-public-a",
+        "target_group_id": "tg-payments"
+      },
+      "subscription_id": "",
+      "suppression_applied": false,
+      "title": "Public database exposure"
+    },
+    {
+      "account_id": "111122223333",
+      "affected_asset_id": "i-data-001",
+      "affected_asset_name": "payments-db-01",
+      "compliance_mapping": [
+        "CIS-Cloud-Networking",
+        "NIST-800-53-AC-4",
+        "NIST-800-53-SC-7"
+      ],
+      "confidence": 0.95,
+      "description": "Security group allows all inbound ports from a broad public CIDR; exposure status is internet_reachable_sensitive_asset.",
+      "evidence": {
+        "cidr_prefix_length": "0",
+        "exposure_status": "internet_reachable_sensitive_asset",
+        "matched_cidr": "0.0.0.0/0",
+        "port": "0",
+        "protocol": "-1",
+        "rule_id": "all-public",
+        "security_group_id": "sg-db-open",
+        "security_group_name": "database-open"
+      },
+      "exposure_status": "internet_reachable_sensitive_asset",
+      "fingerprint": "CG-NET-004|instance|i-data-001|0.0.0.0/0|0",
+      "first_seen": "local-scan",
+      "id": "CG-NET-004-i-data-001-all-public-0",
+      "penalties": [],
+      "provider": "aws",
+      "region": "us-east-1",
+      "related_resources": [
+        "sg-db-open",
+        "all-public",
+        "subnet-public-a",
+        "rt-public",
+        "lb-payments-edge"
+      ],
+      "remediation": "Restrict public ingress, remove direct public addressing where possible, and route administrative access through controlled private access paths.",
+      "remediations": [
+        "Restrict source CIDRs to approved administrative or application edge networks.",
+        "Remove direct public IP assignment from private-tier assets.",
+        "Use private connectivity, bastions, session management, or internal load balancers for sensitive services."
+      ],
+      "resource_id": "i-data-001",
+      "resource_type": "instance",
+      "rule_id": "CG-NET-004",
+      "score": 100,
+      "score_factors": [
+        "base_score:90",
+        "internet_reachable_sensitive_asset:+14",
+        "high_confidence:+6",
+        "sensitive_asset:+10",
+        "asset_criticality:+10",
+        "production_environment:+6",
+        "cidr_anywhere:+8",
+        "public_route:+4",
+        "public_ip:+4",
+        "internet_facing_load_balancer:+3"
+      ],
+      "severity": "critical",
+      "structured_evidence": {
+        "asset_criticality": "critical",
+        "asset_id": "i-data-001",
+        "asset_sensitivity": "restricted",
+        "asset_type": "instance",
+        "eni_id": "",
+        "environment": "prod",
+        "has_public_ip": "true",
+        "has_public_route": "true",
+        "internet_facing_lb": "true",
+        "load_balancer_id": "lb-payments-edge",
+        "route_table_id": "rt-public",
+        "subnet_id": "subnet-public-a",
+        "target_group_id": "tg-payments"
+      },
+      "subscription_id": "",
+      "suppression_applied": false,
+      "title": "Overly permissive inbound rule"
+    },
+    {
+      "account_id": "111122223333",
+      "affected_asset_id": "i-data-001",
+      "affected_asset_name": "payments-db-01",
+      "compliance_mapping": [
+        "CIS-Cloud-Networking",
+        "NIST-800-53-SC-7"
+      ],
+      "confidence": 0.82,
+      "description": "Sensitive asset has a confirmed public ingress path through public IP or internet-facing load balancer.",
+      "evidence": {
+        "asset_id": "i-data-001",
+        "asset_type": "instance",
+        "exposure_status": "internet_reachable_sensitive_asset",
+        "matched_cidr": "",
+        "route_table_id": "rt-public",
+        "subnet_id": "subnet-public-a"
+      },
+      "exposure_status": "internet_reachable_sensitive_asset",
+      "fingerprint": "CG-NET-005|instance|i-data-001|i-data-001",
+      "first_seen": "local-scan",
+      "id": "CG-NET-005-i-data-001",
+      "penalties": [],
+      "provider": "aws",
+      "region": "us-east-1",
+      "related_resources": [
+        "subnet-public-a",
+        "rt-public",
+        "lb-payments-edge"
+      ],
+      "remediation": "Separate sensitive/private-tier assets from public reachability and enforce least-privilege network paths.",
+      "remediations": [
+        "Move sensitive workloads to private subnets.",
+        "Use internal load balancers or private endpoints for private-tier services.",
+        "Review route table associations and public IP assignments."
+      ],
+      "resource_id": "i-data-001",
+      "resource_type": "instance",
+      "rule_id": "CG-NET-005",
+      "score": 100,
+      "score_factors": [
+        "base_score:86",
+        "internet_reachable_sensitive_asset:+14",
+        "sensitive_asset:+10",
+        "asset_criticality:+10",
+        "production_environment:+6",
+        "public_route:+4",
+        "public_ip:+4",
+        "internet_facing_load_balancer:+3"
+      ],
+      "severity": "critical",
+      "structured_evidence": {
+        "asset_criticality": "critical",
+        "asset_sensitivity": "restricted",
+        "environment": "prod",
+        "has_public_ip": "true",
+        "has_public_route": "true",
+        "internet_facing_lb": "true"
+      },
+      "subscription_id": "",
+      "suppression_applied": false,
+      "title": "Internet-facing sensitive asset"
+    },
+    {
+      "account_id": "111122223333",
+      "affected_asset_id": "lb-payments-edge",
+      "affected_asset_name": "payments-edge",
+      "compliance_mapping": [
+        "CIS-Cloud-Networking",
+        "NIST-800-53-SC-7"
+      ],
+      "confidence": 0.75,
+      "description": "Sensitive asset has a confirmed public ingress path through public IP or internet-facing load balancer.",
+      "evidence": {
+        "asset_id": "lb-payments-edge",
+        "asset_type": "load_balancer",
+        "exposure_status": "internet_reachable_sensitive_asset",
+        "matched_cidr": "",
+        "route_table_id": "rt-public",
+        "subnet_id": "subnet-public-a"
+      },
+      "exposure_status": "internet_reachable_sensitive_asset",
+      "fingerprint": "CG-NET-005|load_balancer|lb-payments-edge|lb-payments-edge",
+      "first_seen": "local-scan",
+      "id": "CG-NET-005-lb-payments-edge",
+      "penalties": [],
+      "provider": "aws",
+      "region": "us-east-1",
+      "related_resources": [
+        "lb-payments-edge",
+        "rt-public"
+      ],
+      "remediation": "Separate sensitive/private-tier assets from public reachability and enforce least-privilege network paths.",
+      "remediations": [
+        "Move sensitive workloads to private subnets.",
+        "Use internal load balancers or private endpoints for private-tier services.",
+        "Review route table associations and public IP assignments."
+      ],
+      "resource_id": "lb-payments-edge",
+      "resource_type": "load_balancer",
+      "rule_id": "CG-NET-005",
+      "score": 100,
+      "score_factors": [
+        "base_score:86",
+        "internet_reachable_sensitive_asset:+14",
+        "sensitive_asset:+10",
+        "asset_criticality:+10",
+        "production_environment:+6",
+        "public_ip:+4",
+        "internet_facing_load_balancer:+3"
+      ],
+      "severity": "critical",
+      "structured_evidence": {
+        "asset_criticality": "critical",
+        "asset_sensitivity": "restricted",
+        "environment": "prod",
+        "has_public_ip": "true",
+        "has_public_route": "false",
+        "internet_facing_lb": "true"
+      },
+      "subscription_id": "",
+      "suppression_applied": false,
+      "title": "Internet-facing sensitive asset"
+    },
+    {
+      "account_id": "111122223333",
+      "affected_asset_id": "i-data-001",
+      "affected_asset_name": "payments-db-01",
+      "compliance_mapping": [
+        "CIS-Cloud-Networking",
+        "NIST-800-53-SC-7"
+      ],
+      "confidence": 0.7,
+      "description": "Public default route is associated with a subnet containing sensitive or private-tier assets.",
+      "evidence": {
+        "asset_id": "i-data-001",
+        "asset_type": "instance",
+        "exposure_status": "attached_but_private",
+        "matched_cidr": "",
+        "route_table_id": "rt-public",
+        "subnet_id": "subnet-public-a"
+      },
+      "exposure_status": "attached_but_private",
+      "fingerprint": "CG-NET-006|route_table|rt-public|i-data-001",
+      "first_seen": "local-scan",
+      "id": "CG-NET-006-rt-public",
+      "penalties": [
+        "attached_but_private:-20"
+      ],
+      "provider": "aws",
+      "region": "us-east-1",
+      "related_resources": [
+        "rt-public",
+        "subnet-public-a",
+        "i-data-001"
+      ],
+      "remediation": "Separate sensitive/private-tier assets from public reachability and enforce least-privilege network paths.",
+      "remediations": [
+        "Move sensitive workloads to private subnets.",
+        "Use internal load balancers or private endpoints for private-tier services.",
+        "Review route table associations and public IP assignments."
+      ],
+      "resource_id": "rt-public",
+      "resource_type": "route_table",
+      "rule_id": "CG-NET-006",
+      "score": 74,
+      "score_factors": [
+        "base_score:68",
+        "sensitive_asset:+10",
+        "asset_criticality:+10",
+        "production_environment:+6"
+      ],
+      "severity": "medium",
+      "structured_evidence": {
+        "asset_criticality": "critical",
+        "asset_sensitivity": "restricted",
+        "environment": "prod",
+        "has_public_ip": "false",
+        "has_public_route": "false",
+        "internet_facing_lb": "false"
+      },
+      "subscription_id": "",
+      "suppression_applied": false,
+      "title": "Risky route table"
+    },
+    {
+      "account_id": "111122223333",
+      "affected_asset_id": "i-bastion-001",
+      "affected_asset_name": "legacy-bastion",
+      "compliance_mapping": [
+        "CIS-Cloud-Networking",
+        "NIST-800-53-SC-7"
+      ],
+      "confidence": 0.7,
+      "description": "Public default route is associated with a subnet containing sensitive or private-tier assets.",
+      "evidence": {
+        "asset_id": "i-bastion-001",
+        "asset_type": "instance",
+        "exposure_status": "attached_but_private",
+        "matched_cidr": "",
+        "route_table_id": "rt-public",
+        "subnet_id": "subnet-public-a"
+      },
+      "exposure_status": "attached_but_private",
+      "fingerprint": "CG-NET-006|route_table|rt-public|i-bastion-001",
+      "first_seen": "local-scan",
+      "id": "CG-NET-006-rt-public",
+      "penalties": [
+        "attached_but_private:-20"
+      ],
+      "provider": "aws",
+      "region": "us-east-1",
+      "related_resources": [
+        "rt-public",
+        "subnet-public-a",
+        "i-bastion-001"
+      ],
+      "remediation": "Separate sensitive/private-tier assets from public reachability and enforce least-privilege network paths.",
+      "remediations": [
+        "Move sensitive workloads to private subnets.",
+        "Use internal load balancers or private endpoints for private-tier services.",
+        "Review route table associations and public IP assignments."
+      ],
+      "resource_id": "rt-public",
+      "resource_type": "route_table",
+      "rule_id": "CG-NET-006",
+      "score": 61,
+      "score_factors": [
+        "base_score:68",
+        "asset_criticality:+7",
+        "production_environment:+6"
+      ],
+      "severity": "medium",
+      "structured_evidence": {
+        "asset_criticality": "high",
+        "asset_sensitivity": "internal",
+        "environment": "prod",
+        "has_public_ip": "false",
+        "has_public_route": "false",
+        "internet_facing_lb": "false"
+      },
+      "subscription_id": "",
+      "suppression_applied": false,
+      "title": "Risky route table"
+    },
+    {
+      "account_id": "111122223333",
+      "affected_asset_id": "subnet-public-a",
+      "affected_asset_name": "public-a",
+      "compliance_mapping": [
+        "CIS-Cloud-Networking",
+        "NIST-800-53-SC-7"
+      ],
+      "confidence": 0.68,
+      "description": "Subnet mixes sensitive workloads with public addressing or public routing.",
+      "evidence": {
+        "asset_id": "subnet-public-a",
+        "asset_type": "subnet",
+        "exposure_status": "attached_but_private",
+        "matched_cidr": "",
+        "route_table_id": "rt-public",
+        "subnet_id": "subnet-public-a"
+      },
+      "exposure_status": "attached_but_private",
+      "fingerprint": "CG-NET-007|subnet|subnet-public-a|subnet-public-a",
+      "first_seen": "local-scan",
+      "id": "CG-NET-007-subnet-public-a",
+      "penalties": [
+        "attached_but_private:-20"
+      ],
+      "provider": "aws",
+      "region": "us-east-1",
+      "related_resources": [
+        "subnet-public-a",
+        "rt-public"
+      ],
+      "remediation": "Separate sensitive/private-tier assets from public reachability and enforce least-privilege network paths.",
+      "remediations": [
+        "Move sensitive workloads to private subnets.",
+        "Use internal load balancers or private endpoints for private-tier services.",
+        "Review route table associations and public IP assignments."
+      ],
+      "resource_id": "subnet-public-a",
+      "resource_type": "subnet",
+      "rule_id": "CG-NET-007",
+      "score": 50,
+      "score_factors": [
+        "base_score:70"
+      ],
+      "severity": "medium",
+      "structured_evidence": {
+        "asset_criticality": "",
+        "asset_sensitivity": "",
+        "environment": "",
+        "has_public_ip": "false",
+        "has_public_route": "false",
+        "internet_facing_lb": "false"
+      },
+      "subscription_id": "",
+      "suppression_applied": false,
+      "title": "Missing segmentation"
+    }
+  ],
+  "invalid_resources": [],
+  "inventory": {
+    "instances": 2,
+    "load_balancers": 1,
+    "network_interfaces": 0,
+    "route_tables": 1,
+    "security_groups": 2,
+    "subnets": 1
+  },
+  "rejected_configs": [],
+  "rules": [
+    {
+      "base_score": 80,
+      "category": "exposure",
+      "enabled": true,
+      "id": "CG-NET-001",
+      "severity": "critical",
+      "title": "Public SSH exposure"
+    },
+    {
+      "base_score": 80,
+      "category": "exposure",
+      "enabled": true,
+      "id": "CG-NET-002",
+      "severity": "critical",
+      "title": "Public RDP exposure"
+    },
+    {
+      "base_score": 84,
+      "category": "exposure",
+      "enabled": true,
+      "id": "CG-NET-003",
+      "severity": "critical",
+      "title": "Public database exposure"
+    },
+    {
+      "base_score": 90,
+      "category": "exposure",
+      "enabled": true,
+      "id": "CG-NET-004",
+      "severity": "high",
+      "title": "Overly permissive inbound rule"
+    },
+    {
+      "base_score": 86,
+      "category": "asset",
+      "enabled": true,
+      "id": "CG-NET-005",
+      "severity": "critical",
+      "title": "Internet-facing sensitive asset"
+    },
+    {
+      "base_score": 68,
+      "category": "routing",
+      "enabled": true,
+      "id": "CG-NET-006",
+      "severity": "high",
+      "title": "Risky route table"
+    },
+    {
+      "base_score": 70,
+      "category": "segmentation",
+      "enabled": true,
+      "id": "CG-NET-007",
+      "severity": "high",
+      "title": "Missing segmentation"
+    }
+  ],
+  "schema_version": "2.0",
+  "summary": {
+    "critical": 15,
+    "dropped_resource_count": 0,
+    "finding_count": 18,
+    "high": 0,
+    "low": 0,
+    "max_score": 100,
+    "medium": 3,
+    "rejected_config_count": 0
+  },
+  "tool": "CloudGuard-Cpp"
+}

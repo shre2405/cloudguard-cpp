@@ -1,0 +1,15 @@
+[
+  {
+    "provider": "aws",
+    "account_id": "111122223333",
+    "region": "us-east-1",
+    "vpc_id": "vpc-prod-001",
+    "id": "subnet-public-a",
+    "name": "public-a",
+    "cidr": "10.0.1.0/24",
+    "route_table_id": "rt-public",
+    "route_table_association": "rtbassoc-001",
+    "nacl_id": "acl-001",
+    "environment": "prod"
+  }
+]

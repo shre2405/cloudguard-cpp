@@ -1,0 +1,36 @@
+[
+  {
+    "provider": "aws",
+    "account_id": "111122223333",
+    "region": "us-east-1",
+    "vpc_id": "vpc-prod-001",
+    "id": "i-data-001",
+    "name": "payments-db-01",
+    "subnet_id": "subnet-public-a",
+    "eni_ids": ["eni-data-001"],
+    "security_group_ids": ["sg-db-open"],
+    "public_ip": "203.0.113.25",
+    "private_ip": "10.0.1.25",
+    "environment": "prod",
+    "asset_criticality": "critical",
+    "asset_sensitivity": "restricted",
+    "tags": {"tier": "database", "data_classification": "restricted", "owner": "payments"}
+  },
+  {
+    "provider": "aws",
+    "account_id": "111122223333",
+    "region": "us-east-1",
+    "vpc_id": "vpc-prod-001",
+    "id": "i-bastion-001",
+    "name": "legacy-bastion",
+    "subnet_id": "subnet-public-a",
+    "eni_ids": ["eni-bastion-001"],
+    "security_group_ids": ["sg-admin-open"],
+    "public_ip": "203.0.113.10",
+    "private_ip": "10.0.1.10",
+    "environment": "prod",
+    "asset_criticality": "high",
+    "asset_sensitivity": "internal",
+    "tags": {"tier": "admin", "owner": "platform"}
+  }
+]

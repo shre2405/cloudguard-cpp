@@ -1,0 +1,15 @@
+[
+  {
+    "provider": "aws",
+    "account_id": "111122223333",
+    "region": "us-east-1",
+    "vpc_id": "vpc-prod-001",
+    "id": "rt-public",
+    "name": "public-route-table",
+    "associated_subnet_ids": ["subnet-public-a"],
+    "routes": [
+      {"destination_cidr": "0.0.0.0/0", "target": "igw-123456", "internet_gateway_id": "igw-123456"},
+      {"destination_cidr": "10.0.0.0/16", "target": "local"}
+    ]
+  }
+]
